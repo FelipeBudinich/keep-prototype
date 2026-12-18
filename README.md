@@ -8,13 +8,15 @@ A multiplayer dragon card game for 2–6 players. Hoard three visible treasures 
 
 ## Architecture
 
-Node.js 24.18.0 is the single authoritative process; `ws` carries authenticated, individually projected snapshots. All gameplay is drawn in one Theseus canvas: the table, private hand, outgoing pile, decisions, timer, and public log. Theseus is pinned to `a6c5535cd99eaf2ebabdf09d26d286ca5de85287`. Transparent native buttons match the canvas controls for keyboard and screen-reader access, with visible focus drawn on the canvas and a semantic text summary of the game. The home and lobby screens use native HTML forms.
+Node.js 26.15.1 runs the authoritative game server. It uses `ws` to send each authenticated player their own view of the game. All gameplay is drawn in one Theseus canvas: the table, private hand, outgoing pile, decisions, timer, and public log. Theseus is pinned to `a6c5535cd99eaf2ebabdf09d26d286ca5de85287`. Transparent native buttons match the canvas controls for keyboard and screen-reader access, with visible focus drawn on the canvas and a semantic text summary of the game. The home and lobby screens use native HTML forms.
 
 Supabase Postgres replaces the specification's original SQLite default at the user's request. The private `keep_private` schema holds a transactional JSON snapshot of rooms, guest-session verifiers, private card handles, and idempotency receipts. `room_codes` enforces unique six-digit codes. A compare-and-swap revision and a session-level PostgreSQL advisory lock fence the single authority. The serialized executor includes lobby allocations, commands, bot decisions, presence, and deadlines. All automatic game effects commit together before acknowledgment or publication.
 
 The application database role has access only to this schema. The browser has no Supabase credential, database endpoint, authoritative state, or opponent card IDs. The schema is not exposed through the Supabase Data API and its tables have RLS enabled. The CA certificate in `server/certs` was downloaded from Supabase's database settings; hostname and certificate verification remain enabled.
 
 ## Develop
+
+If you use nvm, run `nvm install` in the project directory to install and select the version in `.nvmrc`.
 
 ```sh
 npm ci
