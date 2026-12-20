@@ -81,3 +81,7 @@ A database failure never acknowledges a speculative action. An uncertain databas
 Use Supabase's project backups or point-in-time recovery under **Database → Backups** for full recovery, and keep any exported dumps in restricted storage outside the web root and Git. Backups contain private hands, session verifiers, and command receipts. Stop the authority before restoring; restore the private schema and both tables together, then start exactly one dyno. Do not manually edit card zones or replay old client commands as new IDs.
 
 Timers: human active decisions 60 seconds, recipient decisions 30 seconds; bot decisions five seconds with 750–1,500 ms thinking; lobby seats and live host transfer 60 seconds; no connected humans abandons a match after ten continuous minutes; inactive terminal rooms expire after 30 minutes. Lobbies with connected humans do not expire. Outcomes retain hidden-card privacy.
+
+## License
+
+Felipe Budinich’s original work is licensed under [MITNC-1.0](LICENSE). The Theseus code in `vendor/theseus/` retains its [MIT license](vendor/theseus/LICENSE).
